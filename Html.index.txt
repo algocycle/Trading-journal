@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تریدینگ ژورنال 4DX</title>
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1e1e2f">
+    <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogItio2LHZvtin2Ycg2K3YtNmI2K8gNERYIiwKICAic2hvcnRfbmFtZSI6ICLYqNmI2K/Yp9mHIDREWCIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzFlMWUyZiIsCiAgInRoZW1lX2NvbG9yIjogIiMxZTFlMmYiLAogICJpY29ucyI6IFt7CiAgICAic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVVQUFBQWdBQUFBSUFBTUFBQUFEd0wvQUFBQUFYTlZGMGNFQUFBQUFBQUFBQUFBQUFBQUEiLAogICAgInNpemVzIjogIjE5MngxOTIiLAogICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogIH1dfQ==">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ژورنال 4DX">
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAA...">
+    <style>
+        /* همان استایل قبلی بدون تغییر */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Tahoma, sans-serif; background: #1e1e2f; color: #e0e0e0; padding: 20px; }
+        .container { max-width: 1200px; margin: auto; }
+        h1, h2 { color: #f0c040; text-align: center; margin-bottom: 20px; }
+        .dashboard { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+        .scorecard { background: #2a2a3c; border-radius: 12px; padding: 20px; flex: 1; min-width: 200px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .scorecard .measure { font-size: 2.5rem; font-weight: bold; margin: 10px 0; }
+        .green { color: #4caf50; } .red { color: #f44336; } .yellow { color: #ff9800; }
+        .form-section, .table-section { background: #2a2a3c; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+        label { display: block; margin-bottom: 5px; color: #aaa; font-size: 0.9rem; }
+        input, select, textarea, button { width: 100%; padding: 10px; border-radius: 8px; border: none; background: #3a3a4e; color: white; font-family: inherit; }
+        button { background: #f0c040; color: #1e1e2f; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #e0b030; }
+        .btn-danger { background: #f44336; color: white; }
+        .btn-danger:hover { background: #d32f2f; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.85rem; }
+        th { background: #3a3a4e; color: #f0c040; padding: 12px; }
+        td { padding: 10px; border-bottom: 1px solid #3a3a4e; text-align: center; }
+        tr:hover { background: #3a3a5e; }
+        .note-cell { max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .action-btn { background: transparent; border: 1px solid #f0c040; color: #f0c040; padding: 5px 10px; border-radius: 6px; cursor: pointer; margin: 2px; }
+        .action-btn:hover { background: #f0c040; color: #1e1e2f; }
+        .review { background: #332d44; padding: 8px; border-radius: 8px; margin-top: 10px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📊 تریدینگ ژورنال بر اساس ۴ اصل اجرا (4DX)</h1>
+
+    <!-- Scoreboard -->
+    <div class="dashboard">
+        <div class="scorecard">
+            <div>🎯 هدف ماهانه (R)</div>
+            <div class="measure yellow" id="monthlyRGoal">10</div>
+            <small>R کسب‌شده این ماه</small>
+            <div class="measure" id="monthlyRActual">0</div>
+        </div>
+        <div class="scorecard">
+            <div>✅ پایبندی به برنامه</div>
+            <div class="measure" id="adherenceRate">0%</div>
+            <small>هدف: >80%</small>
+        </div>
+        <div class="scorecard">
+            <div>📈 میانگین R</div>
+            <div class="measure" id="avgR">0</div>
+            <small>میانگین R چندبرابر معاملات</small>
+        </div>
+        <div class="scorecard">
+            <div>🏆 نرخ برد</div>
+            <div class="measure" id="winRate">0%</div>
+            <small>درصد معاملات سودده</small>
+        </div>
+    </div>
+
+    <!-- Trade Entry Form -->
+    <div class="form-section">
+        <h2>➕ ثبت معامله جدید</h2>
+        <div class="form-grid">
+            <div><label>تاریخ</label><input type="date" id="date"></div>
+            <div><label>نماد</label><input type="text" id="symbol" placeholder="مثلاً BTCUSDT"></div>
+            <div><label>جهت</label><select id="direction"><option value="Long">Long (خرید)</option><option value="Short">Short (فروش)</option></select></div>
+            <div><label>قیمت ورود</label><input type="number" id="entryPrice" step="any"></div>
+            <div><label>قیمت خروج</label><input type="number" id="exitPrice" step="any"></div>
+            <div><label>حجم (واحد)</label><input type="number" id="volume" step="any" value="1"></div>
+            <div><label>حد ضرر</label><input type="number" id="stopLoss" step="any"></div>
+            <div><label>حد سود</label><input type="number" id="takeProfit" step="any"></div>
+            <div><label>استراتژی</label><input type="text" id="strategy" placeholder="مثلاً شکست سطح"></div>
+            <div><label>وضعیت بازار</label><select id="marketCondition"><option>روند صعودی</option><option>روند نزولی</option><option>رنج</option><option>نوسانی</option></select></div>
+            <div><label>احساسات (۱-۵)</label><input type="number" id="emotion" min="1" max="5" value="3" step="1"></div>
+            <div><label>پایبندی به برنامه؟</label><select id="planFollowed"><option value="true">بله</option><option value="false">خیر</option></select></div>
+            <div><label>یادداشت هفتگی/درس آموخته</label><textarea id="weeklyNote" rows="2" placeholder="نکته‌ای برای جلسه مرور هفتگی..."></textarea></div>
+        </div>
+        <button style="margin-top:20px;" onclick="addTrade()">📥 ثبت معامله و به‌روزرسانی اسکوربورد</button>
+        <button class="btn-danger" style="margin-top:10px;" onclick="clearAll()">🗑️ حذف همه داده‌ها</button>
+    </div>
+
+    <!-- Trades Table -->
+    <div class="table-section">
+        <h2>📋 تاریخچه معاملات (جدول امتیازات)</h2>
+        <div style="overflow-x: auto;">
+            <table id="tradesTable">
+                <thead>
+                    <tr>
+                        <th>تاریخ</th><th>نماد</th><th>جهت</th><th>ورود</th><th>خروج</th><th>R</th><th>پایبندی</th><th>احساس</th><th>یادداشت</th><th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Service Worker Registration for PWA
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registration failed:', err));
+        });
+    }
+
+    // rest of the JavaScript logic (exactly the same as before, unchanged)
+    const STORAGE_KEY = 'tradingJournal4DX';
+    let trades = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    function saveTrades() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(trades));
+    }
+
+    function calculateR(trade) {
+        const entry = parseFloat(trade.entryPrice);
+        const exit = parseFloat(trade.exitPrice);
+        const sl = parseFloat(trade.stopLoss);
+        if (!entry || !exit || !sl || entry === sl) return 0;
+        if (trade.direction === 'Long') {
+            return ((exit - entry) / (entry - sl)).toFixed(2);
+        } else {
+            return ((entry - exit) / (sl - entry)).toFixed(2);
+        }
+    }
+
+    function updateScoreboard() {
+        const total = trades.length;
+        if (total === 0) {
+            document.getElementById('monthlyRActual').innerText = '0';
+            document.getElementById('adherenceRate').innerText = '0%';
+            document.getElementById('avgR').innerText = '0';
+            document.getElementById('winRate').innerText = '0%';
+            return;
+        }
+        let sumR = 0, adherenceCount = 0, winCount = 0;
+        trades.forEach(t => {
+            const rVal = parseFloat(t.r) || 0;
+            sumR += rVal;
+            if (t.planFollowed === 'true') adherenceCount++;
+            if (rVal > 0) winCount++;
+        });
+        const avgR = (sumR / total).toFixed(2);
+        const adherenceRate = ((adherenceCount / total) * 100).toFixed(1);
+        const winRate = ((winCount / total) * 100).toFixed(1);
+        document.getElementById('monthlyRActual').innerText = sumR.toFixed(2);
+        document.getElementById('adherenceRate').innerText = adherenceRate + '%';
+        document.getElementById('avgR').innerText = avgR;
+        document.getElementById('winRate').innerText = winRate + '%';
+
+        const adherenceEl = document.getElementById('adherenceRate');
+        const avgREl = document.getElementById('avgR');
+        const winEl = document.getElementById('winRate');
+        adherenceEl.className = 'measure ' + (parseFloat(adherenceRate) >= 80 ? 'green' : 'red');
+        avgREl.className = 'measure ' + (parseFloat(avgR) > 0 ? 'green' : 'red');
+        winEl.className = 'measure ' + (parseFloat(winRate) >= 40 ? 'green' : 'yellow');
+    }
+
+    function renderTable() {
+        const tbody = document.querySelector('#tradesTable tbody');
+        tbody.innerHTML = '';
+        trades.forEach((trade, index) => {
+            const rValue = trade.r || calculateR(trade);
+            trade.r = rValue;
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${trade.date}</td>
+                <td>${trade.symbol}</td>
+                <td>${trade.direction}</td>
+                <td>${trade.entryPrice}</td>
+                <td>${trade.exitPrice}</td>
+                <td style="font-weight:bold; color:${rValue >= 0 ? '#4caf50' : '#f44336'}">${rValue}</td>
+                <td>${trade.planFollowed === 'true' ? '✅' : '❌'}</td>
+                <td>${trade.emotion}/5</td>
+                <td class="note-cell" title="${trade.weeklyNote || ''}">${trade.weeklyNote || '-'}</td>
+                <td>
+                    <button class="action-btn" onclick="deleteTrade(${index})">🗑️</button>
+                </td>
+            `;
+        });
+        saveTrades();
+        updateScoreboard();
+    }
+
+    function addTrade() {
+        const get = id => document.getElementById(id).value;
+        const date = get('date') || new Date().toISOString().split('T')[0];
+        const symbol = get('symbol') || 'N/A';
+        const direction = get('direction');
+        const entryPrice = get('entryPrice');
+        const exitPrice = get('exitPrice');
+        const volume = get('volume') || 1;
+        const stopLoss = get('stopLoss');
+        const takeProfit = get('takeProfit');
+        const strategy = get('strategy');
+        const marketCondition = get('marketCondition');
+        const emotion = get('emotion');
+        const planFollowed = get('planFollowed');
+        const weeklyNote = get('weeklyNote');
+
+        if (!entryPrice || !exitPrice || !stopLoss) {
+            alert('لطفاً قیمت ورود، خروج و حد ضرر را وارد کنید.');
+            return;
+        }
+
+        const newTrade = {
+            date, symbol, direction, entryPrice, exitPrice, volume,
+            stopLoss, takeProfit, strategy, marketCondition, emotion,
+            planFollowed, weeklyNote,
+            r: null
+        };
+
+        trades.push(newTrade);
+        renderTable();
+        ['symbol','entryPrice','exitPrice','volume','stopLoss','takeProfit','strategy','emotion','weeklyNote'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('planFollowed').value = 'true';
+    }
+
+    function deleteTrade(index) {
+        if (confirm('آیا از حذف این معامله مطمئنید؟')) {
+            trades.splice(index, 1);
+            renderTable();
+        }
+    }
+
+    function clearAll() {
+        if (confirm('همه داده‌ها حذف شوند؟ این عمل بازگشت‌ناپذیر است.')) {
+            trades = [];
+            renderTable();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('date').value = new Date().toISOString().split('T')[0];
+        renderTable();
+    });
+</script>
+</body>
+</html>
